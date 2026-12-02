@@ -17,7 +17,7 @@ public class Cliente {
     }
 
     public String getNum(){
-        return numTel;
+        return getTelFormat();
     }
 
     public void setNum(String numTel){
@@ -35,10 +35,5 @@ public class Cliente {
                 numero.substring(2,7),
                 numero.substring(7,11)
         );
-    }
-
-    public void imprime(){
-        System.out.println("Nome:    "+nome);
-        System.out.println("Celular: "+getTelFormat());
     }
 }

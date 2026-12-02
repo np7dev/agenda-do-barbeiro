@@ -19,7 +19,7 @@ public class Main{
 
         Cliente c1 = new Cliente(nome, cel);
         Horario t1 = new Horario(date, time);
-        t1.imprime();
-        c1.imprime();
+        Agendamento a1 = new Agendamento(t1, c1);
+        a1.imprime();
     }
 }
