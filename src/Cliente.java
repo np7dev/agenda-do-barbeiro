@@ -1,8 +1,9 @@
 public class Cliente {
-    private String nome, numTel;
 
     private static final String REGEX_TEL = "^(\\(\\d{2}\\)|\\d{2}) ?9 ?\\d{4}-?\\d{4}$";
     private static final String REGEX_NOME = "^[\\p{L}]+([ '-][\\p{L}]+)*$";
+
+    private String nome, numTel;
 
     public Cliente(String nome, String numTel){
         setNome(nome);
