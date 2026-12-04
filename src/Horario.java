@@ -5,11 +5,12 @@
     import java.time.format.ResolverStyle;
 
     public class Horario {
-        private LocalDate date;
-        private LocalTime time;
 
         private static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
         private static final DateTimeFormatter FORMAT_TIME = DateTimeFormatter.ofPattern("HH:mm");
+
+        private LocalDate date;
+        private LocalTime time;
 
         public Horario(String date, String time){
             setDate(LocalDate.parse(date, FORMAT_DATE));
