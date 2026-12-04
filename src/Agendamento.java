@@ -1,6 +1,6 @@
 public class Agendamento {
-    private Cliente cliente;
-    private Horario horario;
+    private final Cliente cliente;
+    private final Horario horario;
 
     public Agendamento(Horario horario, Cliente cliente){
         this.horario = horario;
