@@ -4,7 +4,7 @@ public class Cliente {
     private static final String REGEX_TEL = "^(\\(\\d{2}\\)|\\d{2}) ?9 ?\\d{4}-?\\d{4}$";
 
     public Cliente(String nome, String numTel){
-        this.nome = nome;
+        setNome(nome);
         setNum(numTel);
     }
 
