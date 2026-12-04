@@ -17,7 +17,7 @@ public class Cliente {
     public void setNome(String nome){
         nome = nome.trim();
         if (nome.matches(REGEX_NOME))
-            this.nome = nome;
+            this.nome = formatNome(nome);
         else
             throw new IllegalArgumentException("Nome inválido!");
     }
@@ -41,5 +41,21 @@ public class Cliente {
                 numero.substring(2,7),
                 numero.substring(7,11)
         );
+    }
+
+    private String formatNome(String nome){
+        StringBuilder result = new StringBuilder();
+        boolean upperNext = true;
+
+        for (char c : nome.toCharArray()){
+            if (upperNext)
+                result.append(Character.toUpperCase(c));
+            else
+                result.append(Character.toLowerCase(c));
+
+            upperNext = (c == ' ' || c == '\'' || c == '-');
+        }
+
+        return result.toString();
     }
 }
