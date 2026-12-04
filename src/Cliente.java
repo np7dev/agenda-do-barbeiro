@@ -32,7 +32,7 @@ public class Cliente {
             throw new IllegalArgumentException("Número inválido!");
     }
 
-    public String getTelFormat(){
+    private String getTelFormat(){
         String numero = numTel.replaceAll("\\D", "");
 
         return String.format("(%s) %s-%s",
