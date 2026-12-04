@@ -21,9 +21,7 @@
         }
 
         public void setDate(LocalDate date){
-            if (this.time != null && LocalDateTime.of(date, this.time).isBefore(LocalDateTime.now())){
-                throw new IllegalArgumentException("Não é possível marcar horário em uma data que já passou!");
-            }
+            verificaDateTime(date, this.time);
             this.date = date;
         }
 
@@ -32,9 +30,7 @@
         }
 
         public void setTime(LocalTime time){
-            if(this.date != null && LocalDateTime.of(this.date, time).isBefore(LocalDateTime.now())){
-                throw new IllegalArgumentException("Não é possível marcar em um horário que já passou!");
-            }
+            verificaDateTime(this.date, time);
             this.time = time;
         }
 
@@ -42,5 +38,10 @@
             System.out.println();
             System.out.println("Dia:     "+date.format(FORMAT_DATE));
             System.out.println("Horário: "+time.format(FORMAT_TIME));
+        }
+
+        private void verificaDateTime(LocalDate date, LocalTime time){
+            if ((date != null && time != null) && LocalDateTime.of(date, time).isBefore(LocalDateTime.now()))
+                throw new IllegalArgumentException("Não é possível marcar horário em uma data/horário que já passou!");
         }
     }
