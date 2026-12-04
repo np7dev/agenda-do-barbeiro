@@ -23,7 +23,7 @@ public class Cliente {
     }
 
     public String getNum(){
-        return getTelFormat();
+        return formatTel();
     }
 
     public void setNum(String numTel){
@@ -33,7 +33,7 @@ public class Cliente {
             throw new IllegalArgumentException("Número inválido!");
     }
 
-    private String getTelFormat(){
+    private String formatTel(){
         String numero = numTel.replaceAll("\\D", "");
 
         return String.format("(%s) %s-%s",
