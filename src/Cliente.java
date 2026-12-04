@@ -2,6 +2,7 @@ public class Cliente {
     private String nome, numTel;
 
     private static final String REGEX_TEL = "^(\\(\\d{2}\\)|\\d{2}) ?9 ?\\d{4}-?\\d{4}$";
+    private static final String REGEX_NOME = "^[\\p{L}]+([ '-][\\p{L}]+)*$";
 
     public Cliente(String nome, String numTel){
         setNome(nome);
@@ -13,7 +14,11 @@ public class Cliente {
     }
 
     public void setNome(String nome){
-        this.nome = nome;
+        nome = nome.trim();
+        if (nome.matches(REGEX_NOME))
+            this.nome = nome;
+        else
+            throw new IllegalArgumentException("Nome inválido!");
     }
 
     public String getNum(){
